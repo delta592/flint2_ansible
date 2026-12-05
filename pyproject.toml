@@ -5,22 +5,22 @@ description = "Development tooling for GL.iNet Flint 2 Ansible automation"
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "ansible-core==2.22.0",
+    "ansible-core==2.22.1",
 ]
 
 [dependency-groups]
 dev = [
     "ansible-builder==3.2.0",
-    "ansible-lint==26.11.0",
-    "ansible-navigator==26.11.0",
+    "ansible-lint==26.11.1",
+    "ansible-navigator==26.11.1",
     "docker==7.2.0",
-    "molecule==26.11.0",
+    "molecule==26.11.1",
     "pre-commit==4.7.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "requests==2.34.2",
-    "tox==4.67.16",
-    "tox-ansible==26.11.0",
+    "tox==4.67.19",
+    "tox-ansible==26.11.1",
     "flint2-ansible-hooks",
     "yamllint==1.38.0",
 ]
