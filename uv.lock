@@ -35,7 +35,7 @@ wheels = [
 
 [[package]]
 name = "ansible-core"
-version = "2.22.0"
+version = "2.22.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
@@ -44,14 +44,14 @@ dependencies = [
     { name = "pyyaml" },
     { name = "resolvelib" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9d/9c/320090b2f1542122259cd759d5148678fd98945913837ee05718920f73ea/ansible_core-2.22.0.tar.gz", hash = "sha256:bf50b4a0cfa985e30585c7ba301897ea7050d224ca49d2816cab10e33a160e1c", size = 3476434, upload-time = "2026-11-02T17:35:11.837Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a0/ab/738458619153c2bd32a8d1c6da68530c1092151a3016f0879ea34998644a/ansible_core-2.22.1.tar.gz", hash = "sha256:6e6d1a811f23e811b3279ffc18d856a885647402f60d342276885ba9d5e70475", size = 3484760, upload-time = "2026-11-30T18:59:32.856Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/87/98/3dc2d37181dc6a4b39d7badffaa0ef6e95be638d618372a11c316a2f8983/ansible_core-2.22.0-py3-none-any.whl", hash = "sha256:8285d4cc81c3e3eb2d954e75531724fe0ae154d228475638123451f034a74657", size = 2488530, upload-time = "2026-11-02T17:35:09.491Z" },
+    { url = "https://files.pythonhosted.org/packages/75/51/ec2ef298431b275eb26f206f71a2b8cb1bb43e83649cdbc1f6ef7ad3f459/ansible_core-2.22.1-py3-none-any.whl", hash = "sha256:12faa3d9d61e4334bc8b38be6bb896196feafd240778c119f31e901329a79b59", size = 2478965, upload-time = "2026-11-30T18:59:31.362Z" },
 ]
 
 [[package]]
 name = "ansible-lint"
-version = "26.11.0"
+version = "26.11.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansible-compat" },
@@ -71,14 +71,14 @@ dependencies = [
     { name = "wcmatch" },
     { name = "yamllint" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bc/22/4db7a3ab031c7f08f6b1340df9fbc7b730a2ee25ec21047c1a3da445af0a/ansible_lint-26.11.0.tar.gz", hash = "sha256:74813203aa5450d720c3d86b9d0d4ddc51d30e36ac69e1f0d9f7650f5a3b5dd3", size = 876436, upload-time = "2026-11-05T08:50:53.758Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/61/30/07fcc88e71584f3804b3cd498903f6f71454cb0efe7c084bdd48e9837ff5/ansible_lint-26.11.1.tar.gz", hash = "sha256:4264fcad6c1e9eb4f1d8ee369302d0d908e9397338f3fb20814071cae5ad2d4f", size = 878370, upload-time = "2026-11-25T10:43:04.016Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/74/15896e47ad1087c1549f7d863631d05d661df0123747622e4cdab88c1428/ansible_lint-26.11.0-py3-none-any.whl", hash = "sha256:b778ea87fa873384b373e8c3fe53a06b3acc7b72ac283e2d2070f76fdf9f8358", size = 349253, upload-time = "2026-11-05T08:50:51.623Z" },
+    { url = "https://files.pythonhosted.org/packages/cf/03/966160a4d39059a77233af629c1dc36698178c81551ab898705af62e4d8e/ansible_lint-26.11.1-py3-none-any.whl", hash = "sha256:c1d2c1cec0448ffae4df0d8960114936c403343fe988dccd9e609726fe851ffa", size = 349669, upload-time = "2026-11-25T10:43:02.567Z" },
 ]
 
 [[package]]
 name = "ansible-navigator"
-version = "26.11.0"
+version = "26.11.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansible-builder" },
@@ -91,9 +91,9 @@ dependencies = [
     { name = "setuptools" },
     { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/15/1c/99d1af705ba0cb098090c1572f7056acf65621fd2f39612bf7482ba32895/ansible_navigator-26.11.0.tar.gz", hash = "sha256:88143d74f2761f2eccf21005eb25463e1b8dce347b5a22143e967d2a01a2885f", size = 416764, upload-time = "2026-11-05T08:56:30.808Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ed/50/f91b3d0f800130acb90be4edca2753a5fcccab1b2733e38f7c2f7e1e4e0c/ansible_navigator-26.11.1.tar.gz", hash = "sha256:37a9dd9f49d1c6ad86390171ad01d9840b28dbd1fd5d5508eb772d48682224ef", size = 417283, upload-time = "2026-11-25T11:15:01.977Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/c3/3119baa5e294659a8d026db4d3ea3d00922e94fbea0a67a3c4f1eb7e889e/ansible_navigator-26.11.0-py3-none-any.whl", hash = "sha256:6ec0c123c247421b31d071c1c468875788f83b53137a1d13e96c239376911eac", size = 315237, upload-time = "2026-11-05T08:56:29.228Z" },
+    { url = "https://files.pythonhosted.org/packages/47/83/19432b067540ca40cdf7b29cb3cd0b8e5908585e27faf7369c631e8f1b2a/ansible_navigator-26.11.1-py3-none-any.whl", hash = "sha256:5a9717f54de271846dc7cbfd23ebc92bf20297d7152adf9bda187c6f1fc460c1", size = 315911, upload-time = "2026-11-25T11:14:59.984Z" },
 ]
 
 [[package]]
@@ -502,22 +502,22 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "ansible-core", specifier = "==2.22.0" }]
+requires-dist = [{ name = "ansible-core", specifier = "==2.22.1" }]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "ansible-builder", specifier = "==3.2.0" },
-    { name = "ansible-lint", specifier = "==26.11.0" },
-    { name = "ansible-navigator", specifier = "==26.11.0" },
+    { name = "ansible-lint", specifier = "==26.11.1" },
+    { name = "ansible-navigator", specifier = "==26.11.1" },
     { name = "docker", specifier = "==7.2.0" },
     { name = "flint2-ansible-hooks", directory = "tools/ansible-hooks" },
-    { name = "molecule", specifier = "==26.11.0" },
+    { name = "molecule", specifier = "==26.12.0" },
     { name = "pre-commit", specifier = "==4.7.0" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-cov", specifier = "==7.1.0" },
     { name = "requests", specifier = "==2.34.2" },
-    { name = "tox", specifier = "==4.67.16" },
-    { name = "tox-ansible", specifier = "==26.11.0" },
+    { name = "tox", specifier = "==4.68.0" },
+    { name = "tox-ansible", specifier = "==26.11.1" },
     { name = "yamllint", specifier = "==1.38.0" },
 ]
 
@@ -667,7 +667,7 @@ wheels = [
 
 [[package]]
 name = "molecule"
-version = "26.11.0"
+version = "26.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansible-compat" },
@@ -682,9 +682,9 @@ dependencies = [
     { name = "rich" },
     { name = "wcmatch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/29/40/126b3198761054132f2ee59f89224428e7a10208b395d985d012c8b15d37/molecule-26.11.0.tar.gz", hash = "sha256:706bb3d9a34e1531cfe1cda294974aad4ccba70af3ecb2d434266e0df73b0c09", size = 4734709, upload-time = "2026-11-05T08:52:49.341Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/83/c7/27ff59f92bbae7ebd7549d0553edf93217909cba6562176450962c8039e6/molecule-26.12.0.tar.gz", hash = "sha256:da1121b573ca78643888ba79d73b2251fba7c1e6b038357972af4062fd987362", size = 4741517, upload-time = "2026-12-02T13:37:50.903Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/3a/8b36cd2a705f03e0cf506dbe3bf77c813588d41aae60e23e697fe821a484/molecule-26.11.0-py3-none-any.whl", hash = "sha256:5e48f66e97ce03ba1e9cfdf4a3667db499e960543c91bb62f530c6cd6337dd9b", size = 163665, upload-time = "2026-11-05T08:52:47.333Z" },
+    { url = "https://files.pythonhosted.org/packages/27/8f/7055cf365d812369bf7c5318948d184d10d78b8bfe4ee9d8259926572ab3/molecule-26.12.0-py3-none-any.whl", hash = "sha256:4dc536b27e5a44b8ff3fbbb56035402cbbd6cf16da8d96f03969b4d4b8985fde", size = 163665, upload-time = "2026-12-02T13:37:48.852Z" },
 ]
 
 [[package]]
@@ -859,24 +859,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
-]
-
-[[package]]
-name = "pytest-ansible"
-version = "26.11.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "ansible-compat" },
-    { name = "ansible-core" },
-    { name = "cffi" },
-    { name = "packaging" },
-    { name = "pytest" },
-    { name = "pytest-xdist" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/45/4e/b76c14714459f2b979eafa77a1ec73ecf6fa7d46de183faf8c90f7586ee9/pytest_ansible-26.11.0.tar.gz", hash = "sha256:f3102076d207dce1d3441bee84862f4a470716a213a1d796ce38a169097bc554", size = 246126, upload-time = "2026-11-05T08:53:30.936Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/03/fb04f02f58d211c62b1f11d58e438a454b9109bdb63060f33d08a72ee37b/pytest_ansible-26.11.0-py3-none-any.whl", hash = "sha256:9875c449aa21dec9be1e977e98140c6bc8b61824dd827b54de2272f0050fc3fc", size = 33770, upload-time = "2026-11-05T08:53:29.28Z" },
 ]
 
 [[package]]
@@ -1110,7 +1092,7 @@ wheels = [
 
 [[package]]
 name = "tox"
-version = "4.67.16"
+version = "4.68.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cachetools" },
@@ -1124,34 +1106,24 @@ dependencies = [
     { name = "tomli-w" },
     { name = "virtualenv" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ee/da/21b91a62f39b4a9f1a3dca15563d255143b1127416107c445ea9ebcc1289/tox-4.67.16.tar.gz", hash = "sha256:5aebaa21a648bb4c129724a2e7aeb4ce951f0d93a37f8709b630719fd5b78ab5", size = 479533, upload-time = "2026-11-23T21:05:28.349Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/0b/ed8bc39982b46823a328e6ab019ac8142952ed5ea20e36cad0c3f598cf6f/tox-4.68.0.tar.gz", hash = "sha256:a095223adfe4aa5acad5eafe9b18852fad2bcd28eb24e5ecf31bd3427198e80a", size = 536870, upload-time = "2026-12-09T02:12:10.879Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/72/98/b3c2fa23a231fed77f6257df4b39291333b4b3bc3d7864f8591057aa544f/tox-4.67.16-py3-none-any.whl", hash = "sha256:daae3d97a74096cc4f18399dc09dd2bb767470336e02a0de3232a4d7bb546baa", size = 381081, upload-time = "2026-11-23T21:05:26.855Z" },
+    { url = "https://files.pythonhosted.org/packages/de/74/f5f3ba120ce9eb65de7c4c06758287ac2a4100189f3feabcf41fd35c136c/tox-4.68.0-py3-none-any.whl", hash = "sha256:4c573ee05ef70faa964990e90a1fc8f4e0f81b0b5f173c4eedd51437ca9e0b92", size = 404769, upload-time = "2026-12-09T02:12:08.915Z" },
 ]
 
 [[package]]
 name = "tox-ansible"
-version = "26.11.0"
+version = "26.11.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
-    { name = "pytest-ansible" },
     { name = "pytest-xdist" },
     { name = "pyyaml" },
     { name = "tox" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a3/ad/7c4c523f3a90c4e1b76027547d9a8aa3e122a48f33ab7a97fb449258ee7f/tox_ansible-26.11.0.tar.gz", hash = "sha256:547ea8f5c4ca239c73f23b45a2d33883a8654a3c6ea230bb0cdef3cc0ffa224c", size = 234793, upload-time = "2026-11-05T08:57:07.797Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9d/cc/54768540820925b182c612af80bdd3f83af1963598f4154c0dc932ef4e93/tox_ansible-26.11.1.tar.gz", hash = "sha256:9af2215d31d88bb0927f921c0388663f9b5723c71cbde54540e654215461f8fc", size = 240940, upload-time = "2026-11-25T10:45:48.292Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5e/22/9799b3127fe5220d3462a8f8ed14fec6080b93d7afec1733f94230f99f36/tox_ansible-26.11.0-py3-none-any.whl", hash = "sha256:76417b2444a050795872f86b4a5d87642dcc09daea3346f03c5a543af516971e", size = 20033, upload-time = "2026-11-05T08:57:06.276Z" },
-]
-
-[[package]]
-name = "typing-extensions"
-version = "4.16.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz", hash = "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5", size = 113555, upload-time = "2026-07-02T08:40:05.92Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/23/21ab2b1801cc019f4be1cd3b9a460fc6c159554f02ca54959258cacd2842/tox_ansible-26.11.1-py3-none-any.whl", hash = "sha256:ff12b4c0c2d33333ba4d0425d7b2c478309455332a816a66b1db061bc24d0ac1", size = 29384, upload-time = "2026-11-25T10:45:47.02Z" },
 ]
 
 [[package]]
