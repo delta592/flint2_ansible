@@ -16,6 +16,7 @@ Configuration is driven by UCI and shell-based modules — no Python runtime is 
 - **TLS** — private CA certificates on nginx (GL.iNet UI, port 443) and uHTTPd (LuCI, port 8443)
 - **SSH** — OpenSSH server with ssh-audit-hardened algorithms (PQ KEX, ETM MACs), password auth off, and `authorized_keys` management (replaces stock Dropbear)
 - **Verify** — post-apply checks for hostname, wireless, guest/IoT disabled state, and TLS fingerprints
+- **Packages** — optional install/remove lists, plus opt-in feed upgrades (`make packages-upgrade`)
 - **Tagged runs** — apply or validate individual areas via Makefile targets or `--tags`
 
 ## Requirements
@@ -227,6 +228,7 @@ The [`flint2`](roles/flint2/) role is split into tagged task files:
 | Tag | Task file | Purpose |
 | --- | --- | --- |
 | `packages` | `packages.yml` | Optional package install/remove |
+| `packages_upgrade` | `packages_upgrade.yml` | Opt-in apk/opkg `state=latest` upgrades (`make packages-upgrade`) |
 | `system` | `system.yml` | Hostname, LuCI 24-hour clock, system log buffer (`log_size`, 8192 KiB) |
 | `upgrade` | `upgrade.yml` | GL.iNet Automatic Update Check (`upgrade.general.upgrade_enable`) |
 | `scheduled_reboot` | `scheduled_reboot.yml` | GL.iNet scheduled reboot (`gl_timer.reboot`, Tuesday 03:17) |
@@ -250,6 +252,9 @@ Run a subset with Make or Ansible directly:
 ```bash
 make system          # hostname, 24-hour clock, 8192 KiB log buffer
 make log-size         # same system tag; sets log_size
+make packages         # flint2_packages_present / absent
+make packages-upgrade # upgrade all installed packages from feeds (see warning below)
+make packages-upgrade PACKAGES=curl,wget  # limit to named packages
 make tls
 make nginx            # HSTS + security headers (F-07/F-09)
 make ssh              # OpenSSH algorithm hardening + authorized_keys
@@ -260,6 +265,12 @@ make usteer           # active AP-side band steering
 make network          # br-lan IGMP snooping + multicast querier (E1/E2)
 ansible-playbook playbooks/site.yml --tags wireless,tls,nginx,always
 ```
+
+### Package feed upgrades
+
+`make packages-upgrade` refreshes the package cache and upgrades installed packages with `community.openwrt.apk` / `opkg` `state=latest` (requires `community.openwrt` >= 1.11.0). By default it upgrades **every** installed package (`flint2_packages_upgrade_all=true`). Pass `PACKAGES=name1,name2` to limit the set, or set `flint2_packages_upgrade` in inventory.
+
+OpenWrt **discourages** bulk upgrades of packages that ship in the firmware image — ABI skew can leave the device unstable. Prefer **GL.iNet UI → System → Upgrade** (or Attended Sysupgrade) for a coherent image. Use `make packages-upgrade` only when you intentionally want feed updates and accept that risk. See [OpenWrt’s upgrade warning](https://openwrt.org/meta/infobox/upgrade_packages_warning).
 
 Dry-run without applying changes:
 

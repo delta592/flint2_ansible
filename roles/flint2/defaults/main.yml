@@ -25,6 +25,13 @@ flint2_wan_device: eth1
 flint2_packages_present: []
 flint2_packages_absent: []
 
+# Opt-in feed upgrades (make packages-upgrade). Prefer GL.iNet System → Upgrade for
+# a coherent firmware image; bulk package upgrades can break ABI dependencies.
+# https://openwrt.org/meta/infobox/upgrade_packages_warning
+flint2_packages_upgrade: []
+flint2_packages_upgrade_all: false
+flint2_packages_update_cache: true
+
 # E1/E2: IGMP snooping + multicast querier on the LAN bridge device section
 # (not network.lan). Apply with make network from the wired LAN.
 flint2_bridge_enabled: true

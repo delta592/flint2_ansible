@@ -1,0 +1,53 @@
+---
+# Upgrade installed packages from the device feeds (apk/opkg state=latest).
+# OpenWrt strongly discourages bulk upgrades of firmware-image packages; prefer
+# GL.iNet UI → System → Upgrade (or Attended Sysupgrade) for a coherent image.
+# See https://openwrt.org/meta/infobox/upgrade_packages_warning
+
+- name: Assert package upgrade target is configured
+  ansible.builtin.assert:
+    that:
+      - (flint2_packages_upgrade_all | bool) or (flint2_packages_upgrade | length > 0)
+    fail_msg: >-
+      Set flint2_packages_upgrade_all=true (make packages-upgrade) or
+      flint2_packages_upgrade to a non-empty package name list.
+
+- name: Gather installed package facts for full upgrade
+  when: flint2_packages_upgrade_all | bool
+  community.openwrt.package_facts: {}
+
+- name: Resolve package names to upgrade
+  ansible.builtin.set_fact:
+    flint2_packages_upgrade_resolved: >-
+      {{
+        (
+          (
+            ansible_facts.packages.keys() | list
+            if (flint2_packages_upgrade_all | bool)
+            else []
+          )
+          + (flint2_packages_upgrade | list)
+        ) | unique | sort | list
+      }}
+
+- name: Assert at least one package is selected for upgrade
+  ansible.builtin.assert:
+    that:
+      - flint2_packages_upgrade_resolved | length > 0
+    fail_msg: >-
+      No packages selected for upgrade. With flint2_packages_upgrade_all,
+      package_facts returned an empty installed set.
+
+- name: Upgrade packages with apk
+  when: openwrt_package_manager == "apk"
+  community.openwrt.apk:
+    name: "{{ flint2_packages_upgrade_resolved }}"
+    state: latest
+    update_cache: "{{ flint2_packages_update_cache }}"
+
+- name: Upgrade packages with opkg
+  when: openwrt_package_manager == "opkg"
+  community.openwrt.opkg:
+    name: "{{ flint2_packages_upgrade_resolved }}"
+    state: latest
+    update_cache: "{{ flint2_packages_update_cache }}"
