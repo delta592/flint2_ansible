@@ -262,23 +262,13 @@ PACKAGES ?=
 ## Upgrade installed packages from feeds (apk/opkg state=latest; see OpenWrt warning)
 .PHONY: packages-upgrade
 packages-upgrade: install
-	@if [ -n "$(PACKAGES)" ]; then \
-		pkgs_json=$$(printf '%s' "$(PACKAGES)" | awk -F',' '{
-			printf "[";
-			for (i = 1; i <= NF; i++) {
-				gsub(/^[ \t]+|[ \t]+$$/, "", $$i);
-				if ($$i == "") continue;
-				if (n++) printf ", ";
-				printf "\"%s\"", $$i;
-			}
-			printf "]";
-		}'); \
-		$(UV) run ansible-playbook playbooks/site.yml --tags packages_upgrade \
-			-e "{\"flint2_packages_upgrade\": $${pkgs_json}}"; \
-	else \
-		$(UV) run ansible-playbook playbooks/site.yml --tags packages_upgrade \
-			-e flint2_packages_upgrade_all=true; \
-	fi
+ifeq ($(strip $(PACKAGES)),)
+	$(UV) run ansible-playbook playbooks/site.yml --tags packages_upgrade \
+		-e flint2_packages_upgrade_all=true
+else
+	$(UV) run ansible-playbook playbooks/site.yml --tags packages_upgrade \
+		-e '{flint2_packages_upgrade: [$(PACKAGES)]}'
+endif
 
 ## Configure hostname, LuCI clock, and the system log buffer
 .PHONY: system

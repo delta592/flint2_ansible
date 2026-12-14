@@ -231,10 +231,22 @@ def test_makefile_packages_upgrade_target() -> None:
     assert re.search(r"^packages-upgrade: install$", text, re.MULTILINE)
     assert "--tags packages_upgrade" in text
     assert "flint2_packages_upgrade_all=true" in text
+    assert "-e '{flint2_packages_upgrade: [$(PACKAGES)]}'" in text
     assert "PACKAGES ?=" in text
+    assert "ifeq ($(strip $(PACKAGES)),)" in text
     declared = _declared_tags()
     assert "packages_upgrade" in declared
     assert "packages" in declared
+
+
+def test_packages_upgrade_accepts_csv_string() -> None:
+    tasks = {
+        task.get("name"): task for task in _tasks(yaml.safe_load((ROLE / "tasks/packages_upgrade.yml").read_text()))
+    }
+    normalize = tasks["Normalize explicit package upgrade names"]
+    expr = normalize["ansible.builtin.set_fact"]["flint2_packages_upgrade_names"]
+    assert "flint2_packages_upgrade is string" in expr
+    assert "split(',')" in expr
 
 
 def test_deprecation_warnings_stay_enabled() -> None:

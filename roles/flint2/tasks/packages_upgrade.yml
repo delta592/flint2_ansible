@@ -4,13 +4,25 @@
 # GL.iNet UI → System → Upgrade (or Attended Sysupgrade) for a coherent image.
 # See https://openwrt.org/meta/infobox/upgrade_packages_warning
 
+- name: Normalize explicit package upgrade names
+  ansible.builtin.set_fact:
+    # make packages-upgrade PACKAGES=a,b passes a CSV string via -e; inventory uses a list.
+    flint2_packages_upgrade_names: >-
+      {{
+        (
+          flint2_packages_upgrade.split(',') | map('trim') | select | list
+          if (flint2_packages_upgrade is string)
+          else (flint2_packages_upgrade | list)
+        )
+      }}
+
 - name: Assert package upgrade target is configured
   ansible.builtin.assert:
     that:
-      - (flint2_packages_upgrade_all | bool) or (flint2_packages_upgrade | length > 0)
+      - (flint2_packages_upgrade_all | bool) or (flint2_packages_upgrade_names | length > 0)
     fail_msg: >-
       Set flint2_packages_upgrade_all=true (make packages-upgrade) or
-      flint2_packages_upgrade to a non-empty package name list.
+      flint2_packages_upgrade / PACKAGES to a non-empty package name list.
 
 - name: Gather installed package facts for full upgrade
   when: flint2_packages_upgrade_all | bool
@@ -26,7 +38,7 @@
             if (flint2_packages_upgrade_all | bool)
             else []
           )
-          + (flint2_packages_upgrade | list)
+          + flint2_packages_upgrade_names
         ) | unique | sort | list
       }}
 
