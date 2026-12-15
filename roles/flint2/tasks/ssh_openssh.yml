@@ -118,6 +118,18 @@
     mode: "0600"
   register: flint2_sshd_hardening_conf
 
+- name: Ensure OpenSSH iface hotplug directory exists
+  community.openwrt.file:
+    path: "{{ flint2_sshd_hotplug_path | dirname }}"
+    state: directory
+    mode: "0755"
+
+- name: Deploy OpenSSH iface hotplug for late DHCP ListenAddress
+  community.openwrt.template:
+    src: hotplug-flint2-sshd.j2
+    dest: "{{ flint2_sshd_hotplug_path }}"
+    mode: "0755"
+
 - name: Install SSH public keys for root (OpenSSH)
   when: flint2_ssh_authorized_keys | length > 0
   community.openwrt.lineinfile:
@@ -135,6 +147,27 @@
   community.openwrt.command:
     cmd: sshd -t
   changed_when: false
+
+- name: Enable OpenSSH at boot
+  when: not ansible_check_mode
+  community.openwrt.command:
+    cmd: |
+      set -euo pipefail
+      changed=0
+      if [ ! -x /etc/init.d/sshd ]; then
+        echo "sshd init script missing; install openssh-server first" >&2
+        exit 1
+      fi
+      if ! /etc/init.d/sshd enabled; then
+        /etc/init.d/sshd enable
+        changed=1
+      fi
+      if [ "$changed" -eq 1 ]; then
+        echo changed
+      fi
+    uses_shell: true
+  register: flint2_sshd_enable
+  changed_when: flint2_sshd_enable.stdout is search('changed')
 
 - name: Decide whether Dropbear cutover or OpenSSH reload is needed
   when: not ansible_check_mode

@@ -583,6 +583,8 @@ make ssh-audit
 make verify
 ```
 
+When OpenSSH binds `ListenAddress` to the management IP and `lan` uses DHCP, stock `sshd.init` can crash-loop before the lease arrives; procd then stops respawning and port 22 stays down after reboot even though the package is still installed and enabled. `make ssh` deploys `/etc/hotplug.d/iface/99-flint2-sshd` so `ifup`/`ifupdate` on `lan` starts sshd once the address is present.
+
 Final validated HTTPS endpoints:
 
 ```text

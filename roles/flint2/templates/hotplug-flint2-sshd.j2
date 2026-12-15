@@ -1,0 +1,55 @@
+#!/bin/sh
+# Recover OpenSSH after a late DHCP/static address on the management interface.
+# Stock /etc/init.d/sshd has no procd interface trigger. With ListenAddress set to
+# the management IP, sshd can crash-loop before the address exists; procd then
+# stops respawning and nothing listens on port 22 until a manual start.
+
+[ "$ACTION" = "ifup" ] || [ "$ACTION" = "ifupdate" ] || exit 0
+
+case "$INTERFACE" in
+{% for iface in flint2_sshd_hotplug_interfaces %}
+	{{ iface }}) ;;
+{% endfor %}
+	*) exit 0 ;;
+esac
+
+[ -x /etc/init.d/sshd ] || exit 0
+/etc/init.d/sshd enabled || exit 0
+
+# Already running: do not bounce active sessions on routine ifup/ifupdate.
+pidof sshd >/dev/null 2>&1 && exit 0
+
+# If hardening binds a specific address, wait until it is present locally.
+listen_addrs=$(
+	awk '
+		/^[[:space:]]*ListenAddress[[:space:]]+/ {
+			gsub(/\r/, "", $2)
+			print $2
+		}
+	' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf 2>/dev/null || true
+)
+
+if [ -n "$listen_addrs" ]; then
+	ready=0
+	for addr in $listen_addrs; do
+		addr=${addr%%:*}
+		case "$addr" in
+			0.0.0.0|::|\*)
+				ready=1
+				break
+				;;
+		esac
+		if ip -4 -o addr show 2>/dev/null | grep -q "inet ${addr}/"; then
+			ready=1
+			break
+		fi
+		if ip -6 -o addr show 2>/dev/null | grep -q "inet6 ${addr}/"; then
+			ready=1
+			break
+		fi
+	done
+	[ "$ready" -eq 1 ] || exit 0
+fi
+
+logger -t flint2-sshd "starting sshd after ${ACTION} on ${INTERFACE}"
+/etc/init.d/sshd start

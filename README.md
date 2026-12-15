@@ -331,7 +331,8 @@ GL.iNet OP25 ships **Dropbear** by default. This role sets `flint2_ssh_backend: 
 2. Deploys `/etc/ssh/sshd_config.d/99-flint2-hardening.conf` (ssh-audit OpenSSH 10.x suite: PQ KEX, AEAD/CTR ciphers, ETM-only MACs, ed25519 host key)
 3. Installs root keys in `/root/.ssh/authorized_keys` and disables password auth
 4. Disables Dropbear (`dropbear.main.enable=0`) and binds sshd to the management IP
-5. Reloads sshd with a post-bounce `wait_for_connection` so Ansible reconnects cleanly
+5. Enables sshd at boot and deploys `/etc/hotplug.d/iface/99-flint2-sshd` so a late DHCP lease can start sshd after a `ListenAddress` bind failure (stock `sshd.init` has no interface trigger; procd otherwise leaves port 22 dead after reboot)
+6. Reloads sshd with a post-bounce `wait_for_connection` so Ansible reconnects cleanly
 
 Inventory client args in [`inventory/host_vars/router.yml`](inventory/host_vars/router.yml) match the server suite. [`ansible.cfg`](ansible.cfg) keeps SSH multiplexing on (`ControlPersist=60s`, socket `~/.ansible/cp/root@<host>-22`), because every `community.openwrt` task makes several SSH round trips and a fresh key exchange for each one made `make check` and `make site` take many minutes. The mux cannot hold an old Dropbear session across cutover: each post-bounce `wait_for_connection` stops it before reconnecting. After firmware reset, run `make known-hosts-reset` (also exits stale ControlMaster sockets, including Ansible's).
 
