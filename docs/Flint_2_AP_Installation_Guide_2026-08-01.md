@@ -288,6 +288,7 @@ Important:
 - LuCI is an alternate administration interface into the same firmware.
 - Do not separately flash upstream OpenWrt from LuCI unless intentionally replacing GL.iNet firmware entirely.
 - On **OP25** builds (OpenWrt **25.12.5**), the package manager is **`apk`**. Do not bulk-upgrade packages with legacy **`opkg`** instructions from older guides.
+- Prefer **GL.iNet UI → System → Upgrade** (or Attended Sysupgrade) over feed-level `apk upgrade` / `opkg upgrade`. OpenWrt warns that upgrading packages that ship in the firmware image can break ABI dependencies. If you intentionally want feed updates anyway, this repo exposes `make packages-upgrade` (see [section 19](#19-ansible-automation)).
 - The LuCI status page shows the current OpenWrt base (for example **25.12.5** on firmware **4.9.1-op25**). This is informational; continue using **GL.iNet UI → System → Upgrade** for firmware updates.
 
 After the upgrade, verify:
@@ -769,6 +770,8 @@ Partial targets automatically run the `always`-tagged UCI commit/apply step (for
 |---|---|---|
 | `make system` | `system,always` | Hostname, 24-hour clock, 8192 KiB log buffer |
 | `make log-size` | `system,always` | System log buffer (`log_size=8192`); also applies the other `system` settings |
+| `make packages` | `packages,always` | Optional `flint2_packages_present` / `absent` |
+| `make packages-upgrade` | `packages_upgrade` | Upgrade all installed packages from feeds (`state=latest`); optional `PACKAGES=name1,name2`. Prefer GL.iNet System → Upgrade when possible — see OpenWrt bulk-upgrade warning |
 | `make wireless` | `wireless,always` | ARGUS SSID, radio options, and usteer (usteer tag included) |
 | `make usteer` | `usteer,always` | Install/configure usteer active band steering |
 | `make scheduled-reboot` | `scheduled_reboot,always` | GL.iNet scheduled reboot, Tuesday 03:17 |

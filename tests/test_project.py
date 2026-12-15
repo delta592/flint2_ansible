@@ -196,6 +196,59 @@ def test_makefile_log_size_target() -> None:
     assert "--tags system,always" in text
 
 
+def test_packages_upgrade_task_file_uses_state_latest() -> None:
+    """Feed upgrades use community.openwrt apk/opkg state=latest with an explicit target."""
+    tasks = {
+        task.get("name"): task for task in _tasks(yaml.safe_load((ROLE / "tasks/packages_upgrade.yml").read_text()))
+    }
+    assert "Assert package upgrade target is configured" in tasks
+    assert "Gather installed package facts for full upgrade" in tasks
+    assert tasks["Gather installed package facts for full upgrade"]["community.openwrt.package_facts"] == {}
+
+    apk = tasks["Upgrade packages with apk"]
+    assert apk["community.openwrt.apk"]["state"] == "latest"
+    assert apk["community.openwrt.apk"]["name"] == "{{ flint2_packages_upgrade_resolved }}"
+    assert apk["community.openwrt.apk"]["update_cache"] == "{{ flint2_packages_update_cache }}"
+    assert 'openwrt_package_manager == "apk"' in apk["when"]
+
+    opkg = tasks["Upgrade packages with opkg"]
+    assert opkg["community.openwrt.opkg"]["state"] == "latest"
+    assert opkg["community.openwrt.opkg"]["name"] == "{{ flint2_packages_upgrade_resolved }}"
+    assert 'openwrt_package_manager == "opkg"' in opkg["when"]
+
+    main = yaml.safe_load((ROLE / "tasks/main.yml").read_text())
+    upgrade_include = next(
+        task for task in main if task.get("name") == "Upgrade Flint 2 packages from feeds"
+    )
+    assert upgrade_include["ansible.builtin.include_tasks"]["file"] == "packages_upgrade.yml"
+    assert upgrade_include["tags"] == ["packages_upgrade"]
+
+
+def test_makefile_packages_upgrade_target() -> None:
+    text = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert re.search(r"^packages: install$", text, re.MULTILINE)
+    assert "--tags packages,always" in text
+    assert re.search(r"^packages-upgrade: install$", text, re.MULTILINE)
+    assert "--tags packages_upgrade" in text
+    assert "flint2_packages_upgrade_all=true" in text
+    assert "-e '{flint2_packages_upgrade: [$(PACKAGES)]}'" in text
+    assert "PACKAGES ?=" in text
+    assert "ifeq ($(strip $(PACKAGES)),)" in text
+    declared = _declared_tags()
+    assert "packages_upgrade" in declared
+    assert "packages" in declared
+
+
+def test_packages_upgrade_accepts_csv_string() -> None:
+    tasks = {
+        task.get("name"): task for task in _tasks(yaml.safe_load((ROLE / "tasks/packages_upgrade.yml").read_text()))
+    }
+    normalize = tasks["Normalize explicit package upgrade names"]
+    expr = normalize["ansible.builtin.set_fact"]["flint2_packages_upgrade_names"]
+    assert "flint2_packages_upgrade is string" in expr
+    assert "split(',')" in expr
+
+
 def test_deprecation_warnings_stay_enabled() -> None:
     """Unused callback notices are fixed without turning deprecation warnings off."""
     cfg = (ROOT / "ansible.cfg").read_text(encoding="utf-8")

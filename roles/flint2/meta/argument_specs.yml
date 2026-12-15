@@ -131,6 +131,26 @@ argument_specs:
         elements: str
         default: []
         description: Packages to remove with opkg or apk.
+      flint2_packages_upgrade:
+        type: list
+        elements: str
+        default: []
+        description: >-
+          Package names to upgrade with apk/opkg state=latest (packages_upgrade tag).
+          Combined with every installed package when flint2_packages_upgrade_all is true.
+      flint2_packages_upgrade_all:
+        type: bool
+        default: false
+        description: >-
+          When true, upgrade every installed package reported by package_facts
+          (make packages-upgrade). OpenWrt discourages bulk upgrades of packages
+          that ship in the firmware image; prefer GL.iNet System → Upgrade.
+      flint2_packages_update_cache:
+        type: bool
+        default: true
+        description: >-
+          Refresh the apk/opkg package cache before state=latest upgrades
+          (skipped automatically in check mode by community.openwrt).
       flint2_wireless_device_option_keys:
         type: list
         elements: str

@@ -6,6 +6,13 @@
       tags: [packages]
   tags: [packages]
 
+- name: Upgrade Flint 2 packages from feeds
+  ansible.builtin.include_tasks:
+    file: packages_upgrade.yml
+    apply:
+      tags: [packages_upgrade]
+  tags: [packages_upgrade]
+
 - name: Configure Flint 2 system settings
   ansible.builtin.include_tasks:
     file: system.yml

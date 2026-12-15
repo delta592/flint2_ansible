@@ -251,6 +251,25 @@ verify: install
 
 ##@ Site Configuration
 
+## Install or remove optional packages (flint2_packages_present / absent)
+.PHONY: packages
+packages: install
+	$(UV) run ansible-playbook playbooks/site.yml --tags packages,always
+
+# Optional comma-separated names; empty upgrades every installed package.
+PACKAGES ?=
+
+## Upgrade installed packages from feeds (apk/opkg state=latest; see OpenWrt warning)
+.PHONY: packages-upgrade
+packages-upgrade: install
+ifeq ($(strip $(PACKAGES)),)
+	$(UV) run ansible-playbook playbooks/site.yml --tags packages_upgrade \
+		-e flint2_packages_upgrade_all=true
+else
+	$(UV) run ansible-playbook playbooks/site.yml --tags packages_upgrade \
+		-e '{flint2_packages_upgrade: [$(PACKAGES)]}'
+endif
+
 ## Configure hostname, LuCI clock, and the system log buffer
 .PHONY: system
 system: install
