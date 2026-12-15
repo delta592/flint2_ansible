@@ -1324,6 +1324,28 @@
     uses_shell: true
   changed_when: false
 
+- name: Assert OpenSSH is enabled at boot
+  when: flint2_ssh_backend == 'openssh'
+  community.openwrt.command:
+    cmd: /etc/init.d/sshd enabled
+  changed_when: false
+
+- name: Assert OpenSSH iface hotplug is present and executable
+  when: flint2_ssh_backend == 'openssh'
+  community.openwrt.command:
+    cmd: |
+      set -eu
+      path={{ flint2_sshd_hotplug_path | quote }}
+      if [ ! -x "$path" ]; then
+        echo "missing or not executable: $path" >&2
+        exit 1
+      fi
+      grep -q 'flint2-sshd' "$path"
+      grep -q '/etc/init.d/sshd start' "$path"
+      echo ok
+    uses_shell: true
+  changed_when: false
+
 - name: Get expected nginx certificate fingerprint
   when:
     - flint2_tls_enabled | bool

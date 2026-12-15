@@ -563,6 +563,22 @@ argument_specs:
       flint2_sshd_listen_address:
         type: str
         description: Optional sshd ListenAddress (e.g. management IP).
+      flint2_sshd_hotplug_path:
+        type: str
+        default: /etc/hotplug.d/iface/99-flint2-sshd
+        description: >-
+          netifd iface hotplug script that starts sshd after the management
+          interface receives its address. Needed when ListenAddress is set and
+          lan uses DHCP: stock sshd.init has no interface trigger, so a boot-time
+          bind failure can leave procd in a crash loop with nothing on port 22.
+      flint2_sshd_hotplug_interfaces:
+        type: list
+        elements: str
+        default:
+          - lan
+        description: >-
+          Logical UCI interface names (netifd INTERFACE) that should trigger the
+          OpenSSH recovery hotplug (typically lan).
       flint2_ssh_wait_delay:
         type: int
         default: 8

@@ -148,6 +148,10 @@ flint2_sshd_per_source_max_startups: ""
 flint2_sshd_max_startups: "10:30:60"
 # Optional ListenAddress (inventory sets management IP).
 # flint2_sshd_listen_address: 192.168.0.247
+# iface hotplug: start sshd after lan gets its address (DHCP ListenAddress race).
+flint2_sshd_hotplug_path: /etc/hotplug.d/iface/99-flint2-sshd
+flint2_sshd_hotplug_interfaces:
+  - lan
 # Reconnect wait after sshd reload/cutover (ssh_openssh.yml) and after Wi-Fi / Dropbear handler restarts.
 flint2_ssh_wait_delay: 8
 flint2_ssh_wait_timeout: 180

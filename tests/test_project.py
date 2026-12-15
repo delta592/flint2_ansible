@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 ROLE = ROOT / "roles/flint2"
@@ -134,6 +135,22 @@ def test_role_templates_exist() -> None:
     assert sources, "No literal template sources found in role tasks"
     missing = sorted(src for src in sources if not (ROLE / "templates" / src).is_file())
     assert not missing, f"Role tasks reference missing templates: {missing}"
+
+
+def test_sshd_hotplug_template_renders_recovery_guards() -> None:
+    """Keep the DHCP ListenAddress recovery hotplug shape stable under edits."""
+    env = Environment(loader=FileSystemLoader(str(ROLE / "templates")), autoescape=False)
+    script = env.get_template("hotplug-flint2-sshd.j2").render(
+        flint2_sshd_hotplug_interfaces=["lan", "mgmt"],
+    )
+    assert '[ "$ACTION" = "ifup" ]' in script
+    assert '[ "$ACTION" = "ifupdate" ]' in script
+    assert "\tlan) ;;" in script
+    assert "\tmgmt) ;;" in script
+    assert "pidof sshd" in script
+    assert "ListenAddress" in script
+    assert "/etc/init.d/sshd start" in script
+    assert "logger -t flint2-sshd" in script
 
 
 def test_optional_service_handlers_skip_missing_init_scripts() -> None:
